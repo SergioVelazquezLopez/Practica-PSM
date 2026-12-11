@@ -5,11 +5,14 @@ public class Main {
         Scanner teclado = new Scanner(System.in);
         Diccionario diccionario = new Diccionario();
         Partida partida = new Partida(diccionario.elegirPalabra());
+        Dibujo dibujo = new Dibujo();
 
         System.out.println("=== EL AHORCADO ===");
 
-        while (partida.getPalabraOculta().contains("_")) {
+        while (partida.getPalabraOculta().contains("_") && partida.getFallos() < Partida.MAX_FALLOS) {
             System.out.println();
+            System.out.println(dibujo.dibujar(partida.getFallos()));
+            System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
             System.out.println("Palabra: " + partida.getPalabraOculta());
             System.out.print("Introduce una letra: ");
             String entrada = teclado.nextLine().trim();
@@ -28,7 +31,10 @@ public class Main {
         }
 
         System.out.println();
+        System.out.println(dibujo.dibujar(partida.getFallos()));
+        System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
         System.out.println("Palabra: " + partida.getPalabraOculta());
         teclado.close();
     }
 }
+
