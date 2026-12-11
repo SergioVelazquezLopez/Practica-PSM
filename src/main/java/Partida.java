@@ -23,4 +23,10 @@ public class Partida {
         }
         return resultado.toString().trim();
     }
+
+        public boolean probarLetra(char letra) {
+        letra = Character.toLowerCase(letra);
+        letrasUsadas.add(letra);
+        return palabraSecreta.indexOf(letra) >= 0;
+    }
 }
