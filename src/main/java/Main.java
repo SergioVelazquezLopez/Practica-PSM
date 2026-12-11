@@ -9,7 +9,7 @@ public class Main {
 
         System.out.println("=== EL AHORCADO ===");
 
-        while (partida.getPalabraOculta().contains("_") && partida.getFallos() < Partida.MAX_FALLOS) {
+        while (!partida.haGanado() && !partida.haPerdido()) {
             System.out.println();
             System.out.println(dibujo.dibujar(partida.getFallos()));
             System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
@@ -32,8 +32,14 @@ public class Main {
 
         System.out.println();
         System.out.println(dibujo.dibujar(partida.getFallos()));
-        System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
         System.out.println("Palabra: " + partida.getPalabraOculta());
+
+        if (partida.haGanado()) {
+            System.out.println("¡Enhorabuena, has ganado!");
+        } else {
+            System.out.println("Has perdido. La palabra era: " + partida.getPalabraSecreta());
+        }
+
         teclado.close();
     }
 }
