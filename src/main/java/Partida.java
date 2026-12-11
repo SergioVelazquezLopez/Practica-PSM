@@ -5,6 +5,8 @@ public class Partida {
 
     private String palabraSecreta;
     private List<Character> letrasUsadas = new ArrayList<>();
+    public static final int MAX_FALLOS = 6;
+    private int fallos = 0;
 
     public Partida(String palabraSecreta) {
         this.palabraSecreta = palabraSecreta;
@@ -24,9 +26,18 @@ public class Partida {
         return resultado.toString().trim();
     }
 
-        public boolean probarLetra(char letra) {
+    public boolean probarLetra(char letra) {
         letra = Character.toLowerCase(letra);
         letrasUsadas.add(letra);
-        return palabraSecreta.indexOf(letra) >= 0;
+        boolean acierto = palabraSecreta.indexOf(letra) >= 0;
+        if (!acierto) {
+            fallos++;
+        }
+        return acierto;
     }
+
+    public int getFallos() {
+        return fallos;
+    }
+
 }
