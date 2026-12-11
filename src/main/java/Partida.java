@@ -39,5 +39,16 @@ public class Partida {
     public int getFallos() {
         return fallos;
     }
+        public boolean haGanado() {
+        return !getPalabraOculta().contains("_");
+    }
+
+    public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
+    }
+
+    public String getPalabraSecreta() {
+        return palabraSecreta;
+    }
 
 }
