@@ -19,6 +19,10 @@ public class Juego {
             }
 
             char letra = entrada.charAt(0);
+            if (partida.yaUsada(letra)) {
+                System.out.println("Ya habías dicho la letra '" + letra + "'. No cuenta como intento.");
+                continue;
+            }
             if (partida.probarLetra(letra)) {
                 System.out.println("¡Bien! La letra está en la palabra.");
             } else {

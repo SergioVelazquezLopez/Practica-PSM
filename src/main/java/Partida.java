@@ -39,7 +39,8 @@ public class Partida {
     public int getFallos() {
         return fallos;
     }
-        public boolean haGanado() {
+
+    public boolean haGanado() {
         return !getPalabraOculta().contains("_");
     }
 
@@ -49,6 +50,10 @@ public class Partida {
 
     public String getPalabraSecreta() {
         return palabraSecreta;
+    }
+
+    public boolean yaUsada(char letra) {
+        return letrasUsadas.contains(Character.toLowerCase(letra));
     }
 
 }
