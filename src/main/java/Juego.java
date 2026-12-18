@@ -19,6 +19,11 @@ public class Juego {
             }
 
             char letra = entrada.charAt(0);
+            char minuscula = Character.toLowerCase(letra);
+            if (minuscula < 'a' || minuscula > 'z') {
+                System.out.println("Introduce solo una letra de la a a la z, sin tildes.");
+                continue;
+            }
             if (partida.yaUsada(letra)) {
                 System.out.println("Ya habías dicho la letra '" + letra + "'. No cuenta como intento.");
                 continue;
